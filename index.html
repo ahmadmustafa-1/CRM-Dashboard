@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366F1'/%3E%3Cstop offset='50%25' stop-color='%238B5CF6'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='25' r='14' fill='url(%23g)'/%3E%3Ccircle cx='25' cy='68' r='14' fill='url(%23g)'/%3E%3Ccircle cx='75' cy='68' r='14' fill='url(%23g)'/%3E%3Cline x1='50' y1='25' x2='25' y2='68' stroke='url(%23g)' stroke-width='8'/%3E%3Cline x1='50' y1='25' x2='75' y2='68' stroke='url(%23g)' stroke-width='8'/%3E%3Cline x1='25' y1='68' x2='75' y2='68' stroke='url(%23g)' stroke-width='8'/%3E%3Ccircle cx='50' cy='25' r='6' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='25' cy='68' r='6' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='75' cy='68' r='6' fill='%23ffffff' opacity='0.8'/%3E%3C/svg%3E" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Overview | NexusCRM</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+          <span class="brand-title">Nexus<span class="text-gradient">CRM</span></span>
+        </a>
+        <button class="toggle-sidebar-btn" id="toggle-sidebar"><i class="fa-solid fa-angles-left"></i></button>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-label">Main Menu</div>
+        <a href="index.html" class="nav-item active"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+        <a href="Pages/customer-list.html" class="nav-item"><i class="fa-solid fa-users"></i><span>Customer
+            List</span></a>
+
+        <a href="Pages/leads.html" class="nav-item"><i class="fa-solid fa-filter-circle-dollar"></i><span>Leads
+            Pipeline</span><span class="badge">Hot</span></a>
+
+        <div class="menu-label">Workspace</div>
+        <a href="Pages/employee-list.html" class="nav-item"><i class="fa-solid fa-id-card"></i><span>Employee
+            List</span></a>
+        <a href="Pages/task-management.html" class="nav-item"><i class="fa-solid fa-list-check"></i><span>Task
+            Manager</span></a>
+        <a href="Pages/meeting-scheduler.html" class="nav-item"><i class="fa-solid fa-video"></i><span>Meeting
+            Scheduler</span></a>
+        <a href="Pages/calendar.html" class="nav-item"><i
+            class="fa-solid fa-calendar-days"></i><span>Calendar</span></a>
+
+        <div class="menu-label">System</div>
+        <a href="Pages/reports.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>Reports</span></a>
+        <a href="Pages/notifications.html" class="nav-item"><i
+            class="fa-solid fa-bell"></i><span>Notifications</span><span class="badge" id="notif-badge"
+            style="background:#EF4444;">4</span></a>
+        <a href="Pages/settings.html" class="nav-item"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        <a href="Pages/user-profile.html" class="nav-item"><i class="fa-solid fa-circle-user"></i><span>User
+            Profile</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-snippet">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80"
+            alt="Avatar" class="avatar">
+          <div class="user-info">
+            <div class="user-name">Ahmad Mustafa</div>
+            <div class="user-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <header class="navbar">
+        <button class="menu-mobile-btn" id="mobile-menu-toggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="navbar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search customers, leads, tasks..." id="global-search-input">
+        </div>
+        <div class="navbar-actions">
+          <button class="icon-btn" onclick="openGlobalModal()"><i class="fa-solid fa-plus"></i></button>
+          <a href="Pages/notifications.html" class="icon-btn"><i class="fa-regular fa-bell"></i><span
+              class="dot-badge" id="unread-count-badge"></span></a>
+          <a href="Pages/login.html" class="icon-btn"><i class="fa-solid fa-right-from-bracket"></i></a>
+          <div style="width: 1px; height: 24px; background: var(--glass-border); margin: 0 4px;"></div>
+          <a href="Pages/user-profile.html"
+            style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80"
+              alt="Avatar" class="avatar" style="width: 36px; height: 36px;">
+            <span style="font-size: 0.9rem; font-weight: 600; color: var(--text-primary);">Ahmad Mustafa</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-container">
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Dashboard <span class="text-gradient">Overview</span></h1>
+            <p class="page-subtitle">Assalam-o-Alaikum Ahmad. Real-time metrics across enterprise operations in
+              Pakistan.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openGlobalModal()"><i class="fa-solid fa-plus"></i> Quick
+            Action</button>
+        </div>
+
+         <div class="bento-grid" style="margin-bottom: 24px;">
+          <div class="glass-card col-span-3 stat-widget">
+            <div class="stat-info">
+              <div class="stat-label">Total Customers</div>
+              <div class="stat-value" id="stat-customers-val">1,482</div>
+              <div class="stat-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +12.4% vs last mo</div>
+            </div>
+            <div class="stat-icon-box stat-icon-indigo"><i class="fa-solid fa-users"></i></div>
+          </div>
+          <div class="glass-card col-span-3 stat-widget">
+            <div class="stat-info">
+              <div class="stat-label">Active Leads</div>
+              <div class="stat-value" id="stat-leads-val">342</div>
+              <div class="stat-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +8.1% target</div>
+            </div>
+            <div class="stat-icon-box stat-icon-cyan"><i class="fa-solid fa-filter-circle-dollar"></i></div>
+          </div>
+          <div class="glass-card col-span-3 stat-widget">
+            <div class="stat-info">
+              <div class="stat-label">Employees</div>
+              <div class="stat-value" id="stat-employees-val">64</div>
+              <div class="stat-trend up" style="background:rgba(59,130,246,0.15); color:#3B82F6;"><i
+                  class="fa-solid fa-user-check"></i> 100% active</div>
+            </div>
+            <div class="stat-icon-box stat-icon-violet"><i class="fa-solid fa-id-card"></i></div>
+          </div>
+          <div class="glass-card col-span-3 stat-widget">
+            <div class="stat-info">
+              <div class="stat-label">Pending Tasks</div>
+              <div class="stat-value" id="stat-tasks-val">18</div>
+              <div class="stat-trend down"><i class="fa-solid fa-clock"></i> 4 High Priority</div>
+            </div>
+            <div class="stat-icon-box stat-icon-pink"><i class="fa-solid fa-list-check"></i></div>
+          </div>
+        </div>
+
+        <!-- Revenue Chart & Target Progress -->
+        <div class="bento-grid" style="margin-bottom: 24px;">
+          <div class="glass-card col-span-8">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+              <div>
+                <h3 style="font-size:1.2rem;">Revenue Sales Chart</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Monthly corporate revenue growth (PKR)</p>
+              </div>
+              <select class="form-control" style="width: auto; padding: 6px 12px; font-size: 0.85rem;"
+                id="chart-year-select">
+                <option value="2026">Year 2026</option>
+                <option value="2025">Year 2025</option>
+                <option value="2024">Year 2024</option>
+                <option value="2023">Year 2023</option>
+                <option value="2022">Year 2022</option>
+                <option value="2021">Year 2021</option>
+                <option value="2020">Year 2020</option>
+              </select>
+            </div>
+            <div style="height: 300px; position: relative;">
+              <canvas id="dashSalesChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card col-span-4 card-elevated"
+            style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 style="font-size:1.1rem;">Revenue Card (Q3 Goal)</h3>
+                <span class="status-badge status-active">On Track</span>
+              </div>
+              <div
+                style="font-size: 2rem; font-family:var(--font-data); font-weight:700; color:var(--text-primary); margin-bottom: 8px;"
+                id="rev-card-value">
+                PKR 16.0M
+              </div>
+              <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom: 20px;" id="rev-card-sub">80% of PKR
+                20M quarterly target achieved</p>
+              <div style="margin-bottom: 16px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;">
+                  <span>Pipeline Progress</span>
+                  <span style="font-family:var(--font-data); font-weight:600;" id="rev-card-percent">80%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: 80%;" id="rev-card-progress-bar"></div>
+                </div>
+              </div>
+            </div>
+            <div
+              style="background: rgba(255,255,255,0.03); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--glass-border);">
+              <div style="font-size:0.85rem; font-weight:600; color:var(--accent-secondary); margin-bottom:4px;">
+                <i class="fa-solid fa-bolt"></i> AI Pipeline Insight
+              </div>
+              <p style="font-size:0.8rem; color:var(--text-muted);" id="rev-card-insight">Closing active deals in
+                Karachi and Lahore will exceed quarterly targets by 14%.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Today's Meetings & Activity Timeline -->
+        <div class="bento-grid">
+          <div class="glass-card col-span-6">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+              <h3 style="font-size:1.1rem;">Today's Meetings Widget</h3>
+              <a href="Pages/meeting-scheduler.html"
+                style="font-size:0.85rem; color:var(--accent-primary); text-decoration:none;">View All</a>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div
+                style="display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:rgba(255,255,255,0.02); border-radius:var(--radius-md); border:1px solid var(--glass-border);">
+                <div>
+                  <div style="font-weight:600; font-size:0.95rem;">Q3 Executive Sync</div>
+                  <div style="font-size:0.8rem; color:var(--text-muted);">Pak-Arab Refinery Ltd • <span
+                      style="color:var(--accent-secondary);">10:00 AM - 11:00 AM</span></div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="alert('Joining video meeting call room...')"><i
+                    class="fa-solid fa-video"></i> Join</button>
+              </div>
+              <div
+                style="display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:rgba(255,255,255,0.02); border-radius:var(--radius-md); border:1px solid var(--glass-border);">
+                <div>
+                  <div style="font-weight:600; font-size:0.95rem;">Technical Systems Review</div>
+                  <div style="font-size:0.8rem; color:var(--text-muted);">Crescent Technology • <span
+                      style="color:var(--accent-secondary);">02:30 PM - 03:30 PM</span></div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="alert('Joining Google Meet call room...')"><i
+                    class="fa-solid fa-video"></i> Join</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card col-span-6">
+            <h3 style="font-size:1.1rem; margin-bottom:20px;">Activity Timeline Widget</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <h4>New contract signed with Pak-Arab Refinery</h4>
+                  <p>PKR 12.5M annual enterprise software contract activated.</p>
+                  <div class="timeline-time">10 minutes ago</div>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot" style="border-color:var(--accent-secondary);"></div>
+                <div class="timeline-content">
+                  <h4>Proposal submitted to Tariq Tech Labs</h4>
+                  <p>Shaheen Labs opportunity advanced in sales pipeline.</p>
+                  <div class="timeline-time">2 hours ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="global-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Quick Add Record</h3><button class="close-modal" onclick="closeGlobalModal()"><i
+            class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="handleModalSubmit(event)">
+        <div class="form-group"><label class="form-label">Record Type</label><select class="form-control"
+            id="modal-record-type" onchange="updateModalFields()">
+            <option value="customer">New Customer</option>
+          </select></div>
+        <div id="dynamic-modal-fields"></div>
+        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:24px;"><button type="button"
+            class="btn btn-secondary" onclick="closeGlobalModal()">Cancel</button><button type="submit"
+            class="btn btn-primary">Save</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const ctx = document.getElementById('dashSalesChart').getContext('2d');
+      const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+      gradient.addColorStop(0, 'rgba(99, 102, 241, 0.4)');
+      gradient.addColorStop(1, 'rgba(99, 102, 241, 0.0)');
+
+      const chartData = {
+        '2026': [6.5, 7.8, 9.0, 8.1, 11.0, 13.5, 12.4, 14.5, 16.0],
+        '2025': [5.8, 6.2, 7.5, 8.0, 9.2, 10.5, 11.0, 11.8, 12.5],
+        '2024': [5.0, 5.5, 6.2, 6.0, 7.5, 8.8, 9.0, 9.5, 10.2],
+        '2023': [4.2, 4.8, 5.0, 5.5, 6.0, 7.2, 7.5, 8.0, 8.5],
+        '2022': [3.5, 3.9, 4.2, 4.5, 5.0, 5.8, 6.0, 6.5, 7.0],
+        '2021': [2.8, 3.2, 3.5, 3.8, 4.2, 4.8, 5.0, 5.3, 5.8],
+        '2020': [2.0, 2.3, 2.6, 2.9, 3.2, 3.6, 3.8, 4.0, 4.5]
+      };
+
+      const revCardData = {
+        '2026': { value: 'PKR 16.0M', target: 'PKR 20.0M', progress: '80%', sub: '80% of PKR 20M quarterly target achieved', insight: 'Closing active deals in Karachi and Lahore will exceed quarterly targets by 14%.' },
+        '2025': { value: 'PKR 12.5M', target: 'PKR 15.0M', progress: '83%', sub: '83% of PKR 15M quarterly target achieved', insight: 'Successful Crescent Tech renewal boosted sales targets in Sindh.' },
+        '2024': { value: 'PKR 10.2M', target: 'PKR 12.0M', progress: '85%', sub: '85% of PKR 12M quarterly target achieved', insight: 'Expansion into Rawalpindi and Punjab corporate sectors completed.' },
+        '2023': { value: 'PKR 8.5M', target: 'PKR 10.0M', progress: '85%', sub: '85% of PKR 10M quarterly target achieved', insight: 'Al-Noor Ventures project closed successfully ahead of schedule.' },
+        '2022': { value: 'PKR 7.0M', target: 'PKR 8.0M', progress: '88%', sub: '88% of PKR 8M quarterly target achieved', insight: 'Lahore branch operations officially launched and stabilized.' },
+        '2021': { value: 'PKR 5.8M', target: 'PKR 7.0M', progress: '83%', sub: '83% of PKR 7M quarterly target achieved', insight: 'Secured first refinery contract renewal.' },
+        '2020': { value: 'PKR 4.5M', target: 'PKR 5.5M', progress: '82%', sub: '82% of PKR 5.5M quarterly target achieved', insight: 'NexusCRM platform deployed to initial pilot customers.' }
+      };
+
+      const historicalStats = {
+        '2026': { customers: '1,482', leads: '342', employees: '64', tasks: '18' },
+        '2025': { customers: '1,210', leads: '285', employees: '52', tasks: '15' },
+        '2024': { customers: '980', leads: '210', employees: '45', tasks: '12' },
+        '2023': { customers: '750', leads: '165', employees: '38', tasks: '9' },
+        '2022': { customers: '520', leads: '120', employees: '28', tasks: '6' },
+        '2021': { customers: '340', leads: '85', employees: '18', tasks: '4' },
+        '2020': { customers: '180', leads: '50', employees: '10', tasks: '2' }
+      };
+
+      const salesChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
+          datasets: [{
+            label: 'Revenue (PKR Millions)',
+            data: chartData['2026'],
+            borderColor: '#6366F1',
+            borderWidth: 3,
+            backgroundColor: gradient,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#22D3EE'
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      });
+
+      const select = document.getElementById('chart-year-select');
+      if (select) {
+        select.addEventListener('change', (e) => {
+          const selectedYear = e.target.value;
+
+          // Update Chart
+          salesChart.data.datasets[0].data = chartData[selectedYear];
+          salesChart.update();
+
+          // Update Revenue Card Widgets
+          const valEl = document.getElementById('rev-card-value');
+          const subEl = document.getElementById('rev-card-sub');
+          const percentEl = document.getElementById('rev-card-percent');
+          const progressEl = document.getElementById('rev-card-progress-bar');
+          const insightEl = document.getElementById('rev-card-insight');
+
+          if (valEl) valEl.textContent = revCardData[selectedYear].value;
+          if (subEl) subEl.textContent = revCardData[selectedYear].sub;
+          if (percentEl) percentEl.textContent = revCardData[selectedYear].progress;
+          if (progressEl) progressEl.style.width = revCardData[selectedYear].progress;
+          if (insightEl) insightEl.textContent = revCardData[selectedYear].insight;
+
+          // Update Top Stat Widgets
+          const custValEl = document.getElementById('stat-customers-val');
+          const leadsValEl = document.getElementById('stat-leads-val');
+          const empValEl = document.getElementById('stat-employees-val');
+          const tasksValEl = document.getElementById('stat-tasks-val');
+
+          if (custValEl) custValEl.textContent = historicalStats[selectedYear].customers;
+          if (leadsValEl) leadsValEl.textContent = historicalStats[selectedYear].leads;
+          if (empValEl) empValEl.textContent = historicalStats[selectedYear].employees;
+          if (tasksValEl) tasksValEl.textContent = historicalStats[selectedYear].tasks;
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

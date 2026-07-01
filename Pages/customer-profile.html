@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366F1'/%3E%3Cstop offset='50%25' stop-color='%238B5CF6'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='25' r='14' fill='url(%23g)'/%3E%3Ccircle cx='25' cy='68' r='14' fill='url(%23g)'/%3E%3Ccircle cx='75' cy='68' r='14' fill='url(%23g)'/%3E%3Cline x1='50' y1='25' x2='25' y2='68' stroke='url(%23g)' stroke-width='8'/%3E%3Cline x1='50' y1='25' x2='75' y2='68' stroke='url(%23g)' stroke-width='8'/%3E%3Cline x1='25' y1='68' x2='75' y2='68' stroke='url(%23g)' stroke-width='8'/%3E%3Ccircle cx='50' cy='25' r='6' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='25' cy='68' r='6' fill='%23ffffff' opacity='0.8'/%3E%3Ccircle cx='75' cy='68' r='6' fill='%23ffffff' opacity='0.8'/%3E%3C/svg%3E" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Profile | NexusCRM</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="ambient-bg"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+
+  <div class="app-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="brand-logo"><div class="brand-icon"><i class="fa-solid fa-circle-nodes"></i></div><span class="brand-title">Nexus<span class="text-gradient">CRM</span></span></a>
+        <button class="toggle-sidebar-btn" id="toggle-sidebar"><i class="fa-solid fa-angles-left"></i></button>
+      </div>
+      <nav class="sidebar-menu">
+        <div class="menu-label">Main Menu</div>
+        <a href="../index.html" class="nav-item"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+        <a href="customer-list.html" class="nav-item"><i class="fa-solid fa-users"></i><span>Customer List</span></a>
+        <a href="customer-profile.html" class="nav-item active"><i class="fa-solid fa-user-gear"></i><span>Customer Profile</span></a>
+        <a href="leads.html" class="nav-item"><i class="fa-solid fa-filter-circle-dollar"></i><span>Leads Pipeline</span><span class="badge">Hot</span></a>
+        <div class="menu-label">Workspace</div>
+        <a href="employee-list.html" class="nav-item"><i class="fa-solid fa-id-card"></i><span>Employee List</span></a>
+        <a href="task-management.html" class="nav-item"><i class="fa-solid fa-list-check"></i><span>Task Manager</span></a>
+        <a href="meeting-scheduler.html" class="nav-item"><i class="fa-solid fa-video"></i><span>Meeting Scheduler</span></a>
+        <a href="calendar.html" class="nav-item"><i class="fa-solid fa-calendar-days"></i><span>Calendar</span></a>
+        <div class="menu-label">System</div>
+        <a href="reports.html" class="nav-item"><i class="fa-solid fa-chart-line"></i><span>Reports</span></a>
+        <a href="notifications.html" class="nav-item"><i class="fa-solid fa-bell"></i><span>Notifications</span><span class="badge" style="background:#EF4444;" id="notif-badge">4</span></a>
+        <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+        <a href="user-profile.html" class="nav-item"><i class="fa-solid fa-circle-user"></i><span>User Profile</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-snippet">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="avatar">
+          <div class="user-info"><div class="user-name">Ahmad Mustafa</div><div class="user-role">Administrator</div></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <header class="navbar">
+  <button class="menu-mobile-btn" id="mobile-menu-toggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="navbar-search"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Search..." id="global-search-input"></div>
+        <div class="navbar-actions">
+          <button class="icon-btn" onclick="openGlobalModal()"><i class="fa-solid fa-plus"></i></button>
+          <a href="notifications.html" class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot-badge"></span></a>
+          <a href="login.html" class="icon-btn"><i class="fa-solid fa-right-from-bracket"></i></a>
+        </div>
+      </header>
+
+      <main class="page-container">
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Customer <span class="text-gradient">Profile</span></h1>
+            <p class="page-subtitle" id="prof-sub-title">Account intelligence & contact log for Pak-Arab Refinery Ltd</p>
+          </div>
+          <a href="customer-list.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Back to List</a>
+        </div>
+
+        <div class="bento-grid">
+          <div class="glass-card col-span-4" style="text-align:center;">
+            <div style="width:80px; height:80px; border-radius:50%; background:var(--accent-gradient); display:flex; align-items:center; justify-content:center; margin:0 auto 16px auto; font-size:2rem; color:#fff;">
+              <i class="fa-solid fa-building"></i>
+            </div>
+            <h2 style="font-size:1.4rem; margin-bottom:4px;" id="prof-company-name">Pak-Arab Refinery Ltd</h2>
+            <span class="status-badge status-active" id="prof-status-badge" style="margin-bottom:16px;">Active Enterprise</span>
+
+            <div style="text-align:left; border-top:1px solid var(--glass-border); padding-top:20px; margin-top:20px; display:flex; flex-direction:column; gap:12px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.88rem;"><span style="color:var(--text-muted);">Account ID:</span> <span class="font-data" style="font-weight: 600; color: var(--accent-secondary);" id="prof-account-id">CUST-8091</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.88rem;"><span style="color:var(--text-muted);">Primary Contact:</span> <span style="font-weight:500; color: var(--text-primary);" id="prof-contact-name">Tariq Mahmood</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.88rem;"><span style="color:var(--text-muted);">Phone:</span> <span style="font-family:var(--font-data); color: var(--text-primary);" id="prof-phone">+92 300 8472910</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.88rem;"><span style="color:var(--text-muted);">Email:</span> <span style="color: var(--text-primary); word-break: break-all;" id="prof-email">t.mahmood@pakarab.pk</span></div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; font-size: 0.88rem;"><span style="color:var(--text-muted); flex-shrink: 0;">Location:</span> <span style="text-align:right; color: var(--text-primary);" id="prof-location">Gulberg III, Lahore, Punjab</span></div>
+            </div>
+          </div>
+
+          <div class="glass-card col-span-8">
+            <h3 style="font-size:1.2rem; margin-bottom:16px;">Account Financial Overview</h3>
+            <div class="bento-grid" style="margin-bottom:24px;">
+              <div class="glass-card col-span-6 card-elevated" style="padding:16px;">
+                <div style="font-size:0.8rem; color:var(--text-muted);">Total Revenue Generated</div>
+                <div class="font-data" style="font-size:1.6rem; font-weight:700; color:var(--success);" id="prof-total-spent">PKR 12,450,000</div>
+              </div>
+              <div class="glass-card col-span-6 card-elevated" style="padding:16px;">
+                <div style="font-size:0.8rem; color:var(--text-muted);">Active Subscription Tier</div>
+                <div class="font-data" style="font-size:1.6rem; font-weight:700; color:var(--accent-secondary);" id="prof-subscription-tier">Enterprise Platinum</div>
+              </div>
+            </div>
+
+            <h3 style="font-size:1.1rem; margin-bottom:12px;">Recent Communications Log</h3>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div style="padding:14px; background:rgba(255,255,255,0.02); border-radius:var(--radius-md); border:1px solid var(--glass-border);">
+                <div style="font-weight:600; font-size:0.95rem;">Quarterly Executive Sync Call</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Completed on June 24, 2026 by Ahmad Mustafa</div>
+              </div>
+              <div style="padding:14px; background:rgba(255,255,255,0.02); border-radius:var(--radius-md); border:1px solid var(--glass-border);">
+                <div style="font-weight:600; font-size:0.95rem;">Annual Software License Renewal Executed</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">Completed on May 15, 2026</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="global-modal">
+    <div class="modal-card">
+      <div class="modal-header"><h3>Quick Add Record</h3><button class="close-modal" onclick="closeGlobalModal()"><i class="fa-solid fa-xmark"></i></button></div>
+      <form onsubmit="handleModalSubmit(event)">
+        <div class="form-group"><label class="form-label">Record Type</label><select class="form-control" id="modal-record-type" onchange="updateModalFields()"><option value="customer">New Customer</option></select></div>
+        <div id="dynamic-modal-fields"></div>
+        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:24px;"><button type="button" class="btn btn-secondary" onclick="closeGlobalModal()">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+      </form>
+    </div>
+  </div>
+  <script src="../main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const customersData = {
+        'CUST-8091': {
+          company: 'Pak-Arab Refinery Ltd',
+          badge: 'Active Enterprise',
+          badgeClass: 'status-active',
+          contact: 'Tariq Mahmood',
+          phone: '+92 300 8472910',
+          email: 't.mahmood@pakarab.pk',
+          location: 'Gulberg III, Lahore, Punjab',
+          spent: 'PKR 12,450,000',
+          tier: 'Enterprise Platinum',
+          recentComm1: 'Quarterly Executive Sync Call',
+          recentComm1Meta: 'Completed on June 24, 2026 by Ahmad Mustafa',
+          recentComm2: 'Annual Software License Renewal Executed',
+          recentComm2Meta: 'Completed on May 15, 2026'
+        },
+        'CUST-8092': {
+          company: 'Crescent Technology Systems',
+          badge: 'Active Enterprise',
+          badgeClass: 'status-active',
+          contact: 'Fatima Zahra',
+          phone: '+92 321 4567890',
+          email: 'fatima@crescenttech.pk',
+          location: 'Clifton Block 5, Karachi, Sindh',
+          spent: 'PKR 8,900,000',
+          tier: 'Enterprise Platinum',
+          recentComm1: 'Technical Architecture Review',
+          recentComm1Meta: 'Completed on June 28, 2026 by Ahmad Mustafa',
+          recentComm2: 'Support SLA Agreement Signed',
+          recentComm2Meta: 'Completed on April 12, 2026'
+        },
+        'CUST-8093': {
+          company: 'Al-Noor Ventures Pakistan',
+          badge: 'Pending Verification',
+          badgeClass: 'status-pending',
+          contact: 'Zainab Bibi',
+          phone: '+92 333 9876543',
+          email: 'zainab@alnoor.com.pk',
+          location: 'F-7/2, Islamabad',
+          spent: 'PKR 4,500,000',
+          tier: 'Professional Standard',
+          recentComm1: 'Initial Pilot Setup Session',
+          recentComm1Meta: 'Completed on June 20, 2026 by Ahmad Mustafa',
+          recentComm2: 'API Integration Credentials Generated',
+          recentComm2Meta: 'Completed on June 18, 2026'
+        },
+        'CUST-8094': {
+          company: 'Kohinoor Engineering Solutions',
+          badge: 'Active Enterprise',
+          badgeClass: 'status-active',
+          contact: 'Muhammad Bilal',
+          phone: '+92 301 2345678',
+          email: 'bilal@kohinoor.pk',
+          location: 'Peshawar Road, Rawalpindi',
+          spent: 'PKR 21,000,000',
+          tier: 'Enterprise Custom',
+          recentComm1: 'Dedicated Server Migration Completed',
+          recentComm1Meta: 'Completed on June 15, 2026 by Ahmad Mustafa',
+          recentComm2: 'Disaster Recovery Plan Signed Off',
+          recentComm2Meta: 'Completed on May 30, 2026'
+        },
+        'CUST-8095': {
+          company: 'Indus Logistics & Freight',
+          badge: 'Inactive Account',
+          badgeClass: 'status-inactive',
+          contact: 'Ayesha Malik',
+          phone: '+92 345 6789012',
+          email: 'ayesha@induslogistics.pk',
+          location: 'University Town, Peshawar',
+          spent: 'PKR 1,200,000',
+          tier: 'Basic Tier',
+          recentComm1: 'Subscription Pause Confirmation Call',
+          recentComm1Meta: 'Completed on June 01, 2026 by Ahmad Mustafa',
+          recentComm2: 'Invoice Query Resolved',
+          recentComm2Meta: 'Completed on April 28, 2026'
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const customerId = params.get('id') || 'CUST-8091';
+
+      const customer = customersData[customerId];
+      if (customer) {
+        document.getElementById('prof-sub-title').textContent = `Account intelligence & contact log for ${customer.company}`;
+        document.getElementById('prof-company-name').textContent = customer.company;
+        
+        const badgeEl = document.getElementById('prof-status-badge');
+        badgeEl.textContent = customer.badge;
+        badgeEl.className = `status-badge ${customer.badgeClass}`;
+        
+        document.getElementById('prof-account-id').textContent = customerId;
+        document.getElementById('prof-contact-name').textContent = customer.contact;
+        document.getElementById('prof-phone').textContent = customer.phone;
+        document.getElementById('prof-email').textContent = customer.email;
+        document.getElementById('prof-location').textContent = customer.location;
+        
+        document.getElementById('prof-total-spent').textContent = customer.spent;
+        document.getElementById('prof-subscription-tier').textContent = customer.tier;
+        
+        const logs = document.querySelectorAll('.page-container .glass-card.col-span-8 div[style*="display:flex; flex-direction:column; gap:10px;"] > div');
+        if (logs.length >= 2) {
+          logs[0].querySelector('div:first-child').textContent = customer.recentComm1;
+          logs[0].querySelector('div:last-child').textContent = customer.recentComm1Meta;
+          logs[1].querySelector('div:first-child').textContent = customer.recentComm2;
+          logs[1].querySelector('div:last-child').textContent = customer.recentComm2Meta;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
