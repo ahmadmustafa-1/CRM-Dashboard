@@ -1068,3 +1068,19 @@ select option {
   justify-content: space-between;
   min-height: 200px;
 }
+
+/* Flexbox alignments and equal box sizing for Meeting Scheduler cards */
+.meeting-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 250px;
+}
+
+.meeting-card h3 {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  font-size: 1.15rem !important;
+  margin: 0 0 6px 0;
+}

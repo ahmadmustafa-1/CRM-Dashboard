@@ -15,6 +15,8 @@ def make_zip():
     
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
         for root, dirs, files in os.walk(project_dir):
+            # Prune .git and .agents folders
+            dirs[:] = [d for d in dirs if d not in ['.git', '.agents']]
             for file in files:
                 file_path = os.path.join(root, file)
                 rel_path = os.path.relpath(file_path, project_dir)
